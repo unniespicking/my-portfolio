@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
+/* 시네마틱 다크 모드 — 심해 같은 깊은 다크 (#050505) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050505;
+  --foreground: #fafafa;
+  --foreground-muted: #a1a1a1;
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --neon-glow: rgba(160, 200, 255, 0.5);
+  --accent: #a0c8ff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-glass: var(--glass-bg);
+  --color-neon: var(--neon-glow);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-sf-like), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-elegant-serif), ui-serif, Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* 스크롤바 미니멀 */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* 글래스모피즘 유틸 */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+}
+
+/* 네온 테두리 (호버용) */
+.neon-border {
+  box-shadow: 0 0 20px var(--neon-glow), inset 0 0 20px rgba(160, 200, 255, 0.03);
 }
